@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Wonderland</title>
+<meta name="claude:search" content="A 3D Alice in Wonderland world to explore in the browser. You play as Alice, fall down the rabbit hole, then walk, run and glide through the meadow, the Mad Tea-Party, the Queen's croquet-ground, Looking-Glass Land and the Tulgey Wood, meeting the characters and facing the Jabberwock. Inked storybook look with music and sound; a third-person exploration game made with three.js.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IM+Fell+English+SC&family=IM+Fell+English:ital@0;1&display=swap" rel="stylesheet">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/"}}</script>
+</head>
+<body>
+<canvas id="c" aria-label="The world of Wonderland"></canvas>
+<div id="bubbles"></div>
+<div id="place"><b></b><i></i></div>
+<div id="toast" role="status"></div>
+<div id="prompt"></div>
+<div id="talk"><b></b><p></p></div>
+<div id="fade"></div>
+<div id="hud">
+  <div id="sizes"><button data-s="0" title="Small (1)">Small</button><button data-s="1" class="on" title="Usual (2)">Usual</button><button data-s="2" title="Tall (3)">Tall</button></div>
+  <div id="tools"><button id="bJ" title="Journal and map (J)">Journal <span id="cnt"></span></button><button id="bM" title="Sound (M)">Sound on</button></div>
+</div>
+<div id="touch"><div id="stick"><i></i></div><div id="tbtn"><button id="tA">Talk</button><button id="tB">Jump</button><button id="tC">Strike</button></div></div>
+<section id="journal" hidden aria-label="Journal">
+  <div class="sheet"><button id="jx" aria-label="Close">Close</button><h2>Whom have you met?</h2>
+  <div class="cols"><div><canvas id="map" width="640" height="640" aria-label="Map of Wonderland"></canvas><p>Click a place on the map to go there.</p></div><ol id="list"></ol></div></div>
+</section>
+<section id="title">
+  <div class="plate"><h1>Wonderland</h1>
+  <p class="lead">Down the rabbit hole, past the tea-table, and into the wood where something burbles.</p>
+  <button id="go" disabled>Painting the roses…</button>
+  <dl class="desk"><div><dt>W A S D</dt><dd>walk</dd></div><div><dt>Mouse</dt><dd>look</dd></div><div><dt>Shift</dt><dd>run</dd></div><div><dt>Space</dt><dd>jump, hold to glide</dd></div><div><dt>E</dt><dd>talk, take</dd></div><div><dt>1 2 3</dt><dd>small, usual, tall</dd></div><div><dt>J</dt><dd>journal and map</dd></div><div><dt>V</dt><dd>through Alice’s eyes</dd></div></dl>
+  <p class="mob">Left thumb walks, right thumb looks. Hold Jump to glide.</p>
+  <p class="fine">Music by <a href="https://acemusic.ai">ACE Music</a>. Sound effects powered by <a href="https://stability.ai/">Stability AI</a> and MOSS. Words by Lewis Carroll.</p></div>
+</section>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
